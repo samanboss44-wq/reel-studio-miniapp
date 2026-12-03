@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>استودیو اختصاصی ریلز — ثبت پروژه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #07080b;
+      --surface: rgba(16, 18, 25, 0.78);
+      --surface-elevated: rgba(24, 27, 37, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(214, 178, 94, 0.55);
+      --gold: #d6b25e;
+      --gold-light: #f3dc9b;
+      --gold-dim: rgba(214, 178, 94, 0.14);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --text: #f8f9fa;
+      --muted: #94a3b8;
+      --muted-soft: #64748b;
+      --danger: #f87171;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Vazirmatn', Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient studio lighting & subtle film grain */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb-gold {
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(214, 178, 94, 0.16) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    .orb-emerald {
+      position: absolute;
+      bottom: -140px;
+      left: -100px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+      filter: blur(45px);
+    }
+
+    .grain-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Boutique Studio Header */
+    .studio-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(214, 178, 94, 0.18), rgba(214, 178, 94, 0.03));
+      border: 1px solid rgba(214, 178, 94, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-eyebrow {
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Architectural 4-stage stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .step-node {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      cursor: default;
+    }
+
+    .step-bar {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .step-label {
+      font-size: 11px;
+      color: var(--muted-soft);
+      font-weight: 500;
+      transition: color 0.25s;
+    }
+
+    .step-node.active .step-bar {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      box-shadow: 0 0 12px rgba(214, 178, 94, 0.5);
+    }
+
+    .step-node.active .step-label {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .step-node.done .step-bar {
+      background: var(--emerald);
+    }
+
+    .step-node.done .step-label {
+      color: #a7f3d0;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: panelReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .panel-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    /* Luxury Style Cards with 9:16 Mini Previews */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .style-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 14px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      text-align: right;
+    }
+
+    .style-card:active {
+      transform: scale(0.988);
+    }
+
+    .style-card.selected {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.12), rgba(20, 23, 32, 0.92));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(214, 178, 94, 0.25);
+    }
+
+    /* 9:16 Mini Visual Thumbnail */
+    .mini-reel {
+      width: 44px;
+      height: 74px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5px;
+      background: #0d0f15;
+    }
+
+    .mini-reel.auto {
+      background: linear-gradient(160deg, #1b1710, #0d0f15 60%, #10201a);
+    }
+
+    .mini-reel.auto::after {
+      content: "✦";
+      color: var(--gold-light);
+      font-size: 18px;
+      animation: floatSpark 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatSpark {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.18) rotate(12deg); opacity: 1; }
+    }
+
+    .mini-reel.science {
+      background: linear-gradient(180deg, #0b1620, #080d14);
+      justify-content: space-between;
+      padding: 7px 6px;
+    }
+
+    .mini-split {
+      width: 100%;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.35) 48%, rgba(248, 113, 113, 0.3) 52%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mini-bars {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 20px;
+    }
+
+    .mini-bars span {
+      flex: 1;
+      background: var(--emerald);
+      border-radius: 2px;
+      opacity: 0.75;
+    }
+
+    .mini-reel.kinetic {
+      background: linear-gradient(155deg, #211509, #0e0f14);
+      gap: 4px;
+    }
+
+    .k-line {
+      height: 5px;
+      border-radius: 3px;
+      background: var(--gold);
+      animation: kineticSlide 1.8s ease-in-out infinite;
+    }
+
+    .k-line:nth-child(1) { width: 82%; }
+    .k-line:nth-child(2) { width: 58%; background: #fff; animation-delay: 0.2s; }
+    .k-line:nth-child(3) { width: 72%; animation-delay: 0.4s; }
+
+    @keyframes kineticSlide {
+      0%, 100% { transform: translateX(0); opacity: 0.9; }
+      50% { transform: translateX(-3px); opacity: 0.5; }
+    }
+
+    .mini-reel.minimal {
+      background: linear-gradient(170deg, #161821, #0b0c10);
+      padding: 8px;
+    }
+
+    .glass-card-mini {
+      width: 100%;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(214, 178, 94, 0.35);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-light);
+      border: 1px solid rgba(214, 178, 94, 0.28);
+      white-space: nowrap;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .style-card.selected .check-circle,
+    .audio-card.selected .check-circle {
+      background: var(--gold);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 12px rgba(214, 178, 94, 0.45);
+    }
+
+    .check-circle svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.2s ease;
+    }
+
+    .style-card.selected .check-circle svg,
+    .audio-card.selected .check-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Audio cards & Equalizer */
+    .audio-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .audio-card.selected {
+      border-color: var(--border-gold);
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.12), rgba(20, 23, 32, 0.92));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .eq-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      padding-bottom: 11px;
+      flex-shrink: 0;
+    }
+
+    .eq-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--gold);
+      height: 8px;
+      animation: eqBounce 1.1s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(2) { height: 16px; animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { height: 12px; animation-delay: 0.36s; }
+    .eq-bar:nth-child(4) { height: 18px; animation-delay: 0.52s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.7; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+
+    /* Segmented Tone & Chips */
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: var(--muted-soft);
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      background: rgba(14, 16, 22, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .seg-btn.selected {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.22), rgba(214, 178, 94, 0.08));
+      color: var(--gold-light);
+      border: 1px solid rgba(214, 178, 94, 0.45);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.selected {
+      border-color: var(--border-gold);
+      color: var(--gold-light);
+      background: var(--gold-dim);
+      font-weight: 600;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      background: rgba(13, 15, 21, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      border-color: var(--border-gold);
+      box-shadow: 0 0 0 3px rgba(214, 178, 94, 0.12);
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.8;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Luxury Production Dossier Card */
+    .dossier {
+      position: relative;
+      background: linear-gradient(165deg, rgba(22, 25, 34, 0.92), rgba(11, 13, 18, 0.96));
+      border: 1px solid rgba(214, 178, 94, 0.35);
+      border-radius: 20px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed rgba(214, 178, 94, 0.28);
+    }
+
+    .dossier-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .dossier-code {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      direction: ltr;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 12.5px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-key {
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .summary-val {
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.65;
+    }
+
+    .vip-perks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .perk {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .perk strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      flex: 0.42;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e5c678 0%, #c89d42 55%, #b1862d 100%);
+      color: #090a0d;
+      box-shadow: 0 8px 24px rgba(214, 178, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 4s infinite;
+    }
+
+    @keyframes sheen {
+      0%, 70% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .preview-toast {
+      display: none;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #a7f3d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .preview-toast.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas">
+    <div class="orb-gold"></div>
+    <div class="orb-emerald"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <main class="shell">
+    <header class="studio-header">
+      <div class="brand-lockup">
+        <div class="emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="#D6B25E" stroke-width="1.6"/>
+            <path d="M10 8.8L15.5 12L10 15.2V8.8Z" fill="#F3DC9B"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-eyebrow">EXCLUSIVE PRODUCTION</span>
+          <span class="brand-name">استودیو اختصاصی ریلز</span>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>ظرفیت فعال</span>
+      </div>
+    </header>
+
+    <nav class="stepper" aria-label="مراحل ثبت پروژه">
+      <div class="step-node active" data-step="1">
+        <span class="step-bar"></span>
+        <span class="step-label">۰۱ سبک</span>
+      </div>
+      <div class="step-node" data-step="2">
+        <span class="step-bar"></span>
+        <span class="step-label">۰۲ صدا</span>
+      </div>
+      <div class="step-node" data-step="3">
+        <span class="step-bar"></span>
+        <span class="step-label">۰۳ بریف</span>
+      </div>
+      <div class="step-node" data-step="4">
+        <span class="step-bar"></span>
+        <span class="step-label">۰۴ تأیید</span>
+      </div>
+    </nav>
+
+    <!-- Step 1: Visual Style -->
+    <section class="panel active" id="step1">
+      <div class="panel-head">
+        <h1 class="panel-title">کارگردانی بصری ریلز</h1>
+        <p class="panel-desc">زبان بصری پروژه را انتخاب کن تا موشن‌گرافی، پالت رنگ و تایپوگرافی دقیقاً روی آن چیده شود.</p>
+      </div>
+
+      <div class="cards" id="styleCards">
+        <div class="style-card selected" data-value="auto">
+          <div class="mini-reel auto" aria-hidden="true"></div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-title">پیشنهاد کارگردان</span>
+              <span class="tag">انتخاب هوشمند</span>
+            </div>
+            <span class="card-sub">بهترین ترکیب بصری، ریتم و رنگ‌بندی دقیقاً متناسب با موضوع و مخاطب پیج شما.</span>
+          </div>
+          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+
+        <div class="style-card" data-value="science">
+          <div class="mini-reel science" aria-hidden="true">
+            <div class="mini-split"></div>
+            <div class="mini-bars">
+              <span style="height:45%"></span>
+              <span style="height:85%"></span>
+              <span style="height:65%"></span>
+              <span style="height:95%"></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-title">علمی و مقایسه‌ای</span>
+              <span class="tag">ادیتوریال تیره</span>
+            </div>
+            <span class="card-sub">مقایسه دوحالتی، نمودارهای شفاف و گرافیک آناتومیک برای محتوای تخصصی ورزشی.</span>
+          </div>
+          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+
+        <div class="style-card" data-value="kinetic">
+          <div class="mini-reel kinetic" aria-hidden="true">
+            <span class="k-line"></span>
+            <span class="k-line"></span>
+            <span class="k-line"></span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-title">تایپوگرافی پرانرژی</span>
+              <span class="tag">ریتم ضرب‌محور</span>
+            </div>
+            <span class="card-sub">هوک قوی در ۲ ثانیه اول و کات‌های دقیق منطبق با ضرب‌آهنگ موسیقی اختصاصی.</span>
+          </div>
+          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+
+        <div class="style-card" data-value="minimal">
+          <div class="mini-reel minimal" aria-hidden="true">
+            <div class="glass-card-mini"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-title">مینیمال و لوکس</span>
+              <span class="tag">برندمحور</span>
+            </div>
+            <span class="card-sub">کارت‌های شیشه‌ای ظریف، فضای نفس‌کش بالا و زیبایی‌شناسی پرمیوم برای مربی‌ها.</span>
+          </div>
+          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" onclick="goStep(2)">مرحله بعد: صدا و لحن ←</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Audio & Tone -->
+    <section class="panel" id="step2">
+      <div class="panel-head">
+        <h1 class="panel-title">معماری صدا و لحن</h1>
+        <p class="panel-desc">انتخاب کن ریلز با گویندگی فارسی ساخته شود یا تمرکز کامل روی موسیقی اختصاصی و تایپوگرافی باشد.</p>
+      </div>
+
+      <div class="field-block">
+        <span class="field-label">تنظیم صداگذاری</span>
+        <div class="cards" id="narrationCards">
+          <div class="audio-card selected" data-value="narrated">
+            <div class="eq-box" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-title">نریشن فارسی + موسیقی اختصاصی</span>
+                <span class="tag">تولید کامل</span>
+              </div>
+              <span class="card-sub">گویندگی شفاف فارسی به همراه ترک موسیقی اختصاصی میکس‌شده روی بیت.</span>
+            </div>
+            <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+
+          <div class="audio-card" data-value="music_only">
+            <div class="eq-box" aria-hidden="true">
+              <span class="eq-bar" style="background:#6ee7b7"></span>
+              <span class="eq-bar" style="background:#6ee7b7"></span>
+              <span class="eq-bar" style="background:#6ee7b7"></span>
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-title">فقط موسیقی اختصاصی و تایپوگرافی</span>
+                <span class="tag">بدون نریشن</span>
+              </div>
+              <span class="card-sub">انیمیشن‌های متنی درشت و سریع با حس‌و‌حال موسیقی ترند، بدون صدای گوینده.</span>
+            </div>
+            <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <span class="field-label">لحن سناریو و بیان</span>
+        <div class="segmented" id="toneChips">
+          <button type="button" class="seg-btn selected" data-value="editorial">علمی و حرفه‌ای</button>
+          <button type="button" class="seg-btn" data-value="friendly">صمیمی و مربی‌محور</button>
+          <button type="button" class="seg-btn" data-value="energetic">پرانرژی و انگیزشی</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" onclick="goStep(1)">→ قبلی</button>
+        <button class="btn btn-primary" type="button" onclick="goStep(3)">مرحله بعد: بریف پروژه ←</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Brief -->
+    <section class="panel" id="step3">
+      <div class="panel-head">
+        <h1 class="panel-title">بریف پروژه</h1>
+        <p class="panel-desc">ایده یا پیام اصلی را بنویس؛ سناریو، تیترها و تصویرسازی اختصاصی دقیقاً بر اساس همین بریف تولید می‌شوند.</p>
+      </div>
+
+      <div class="field-block">
+        <div class="field-head">
+          <label class="field-label" for="topicInput">موضوع و پیام محوری *</label>
+          <span class="char-count" id="charCount">۰ کاراکتر</span>
+        </div>
+        <textarea id="topicInput" placeholder="مثال: ۳ اشتباه رایج در تمرین سرشانه که جلوی رشد عضله رو می‌گیره و باعث درد مفصل می‌شه"></textarea>
+        <div class="error-msg" id="topicError">لطفاً موضوع ریلز را وارد کن تا ادامه بدهیم.</div>
+      </div>
+
+      <div class="field-block">
+        <span class="field-label">دعوت به اقدام پایانی (CTA)</span>
+        <div class="chips" id="ctaChips">
+          <button type="button" class="chip selected" data-value="ذخیره و ارسال برای دوستت">ذخیره و ارسال برای دوستت</button>
+          <button type="button" class="chip" data-value="دایرکت برای مشاوره">دایرکت برای مشاوره</button>
+          <button type="button" class="chip" data-value="کامنت بذار">کامنت بذار</button>
+          <button type="button" class="chip" data-value="بدون CTA خاص">بدون CTA خاص</button>
+        </div>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label" for="instaInput">آیدی اینستاگرام (برای هماهنگی برند — اختیاری)</label>
+        <input id="instaInput" type="text" placeholder="@your_studio_page" dir="ltr" style="text-align:left;" />
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" onclick="goStep(2)">→ قبلی</button>
+        <button class="btn btn-primary" type="button" onclick="validateAndNext()">بازبینی نهایی ←</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Dossier Summary -->
+    <section class="panel" id="step4">
+      <div class="panel-head">
+        <h1 class="panel-title">برگه نهایی تولید</h1>
+        <p class="panel-desc">با تأیید نهایی، ۱ سهمیه تولید از حساب شما کسر شده و پروژه فوراً وارد اتاق تولید استودیو می‌شود.</p>
+      </div>
+
+      <div class="dossier">
+        <div class="dossier-head">
+          <span class="dossier-title">✦ مشخصات پروژه موشن‌گرافی</span>
+          <span class="dossier-code">1080×1920 • H.264</span>
+        </div>
+        <div id="summaryRows"></div>
+      </div>
+
+      <div class="vip-perks">
+        <div class="perk">⏱ <span>تحویل: <strong>۲۴ تا ۴۸ ساعت</strong></span></div>
+        <div class="perk">✏️ <span>شامل <strong>۱ اصلاحیه رایگان</strong></span></div>
+      </div>
+
+      <div class="preview-toast" id="previewToast"></div>
+
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" onclick="goStep(3)">→ ویرایش</button>
+        <button class="btn btn-primary" type="button" onclick="submitOrder()">تأیید و ارسال به اتاق تولید</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#07080B');
+      if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#07080B');
+    }
+
+    const state = {
+      step: 1,
+      styleId: 'auto',
+      narrationMode: 'narrated',
+      tone: 'editorial',
+      topicText: '',
+      cta: 'ذخیره و ارسال برای دوستت',
+      instagram: '',
+    };
+
+    const LABELS = {
+      styles: {
+        auto: 'پیشنهاد کارگردان',
+        science: 'علمی و مقایسه‌ای',
+        kinetic: 'تایپوگرافی پرانرژی',
+        minimal: 'مینیمال و لوکس',
+      },
+      narration: {
+        narrated: 'نریشن فارسی + موسیقی اختصاصی',
+        music_only: 'فقط موسیقی اختصاصی و تایپوگرافی',
+      },
+      tones: {
+        editorial: 'علمی و حرفه‌ای',
+        friendly: 'صمیمی و مربی‌محور',
+        energetic: 'پرانرژی و انگیزشی',
+      },
+    };
+
+    function bindSingleSelect(containerId, stateKey) {
+      const container = document.getElementById(containerId);
+      container.addEventListener('click', (e) => {
+        const item = e.target.closest('[data-value]');
+        if (!item) return;
+        container.querySelectorAll('[data-value]').forEach((el) => el.classList.remove('selected'));
+        item.classList.add('selected');
+        state[stateKey] = item.dataset.value;
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.selectionChanged(); } catch {}
+        }
+      });
+    }
+
+    bindSingleSelect('styleCards', 'styleId');
+    bindSingleSelect('narrationCards', 'narrationMode');
+    bindSingleSelect('toneChips', 'tone');
+    bindSingleSelect('ctaChips', 'cta');
+
+    const topicInput = document.getElementById('topicInput');
+    const charCount = document.getElementById('charCount');
+    topicInput.addEventListener('input', () => {
+      const len = topicInput.value.trim().length;
+      charCount.textContent = `${new Intl.NumberFormat('fa-IR').format(len)} کاراکتر`;
+      if (len > 0) document.getElementById('topicError').classList.remove('visible');
+    });
+
+    function goStep(n) {
+      state.step = n;
+      document.querySelectorAll('.panel').forEach((p, idx) => {
+        p.classList.toggle('active', idx + 1 === n);
+      });
+      document.querySelectorAll('.step-node').forEach((node) => {
+        const s = Number(node.dataset.step);
+        node.classList.toggle('active', s === n);
+        node.classList.toggle('done', s < n);
+      });
+      if (n === 4) renderSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateAndNext() {
+      const topic = topicInput.value.trim();
+      const err = document.getElementById('topicError');
+      if (!topic) {
+        err.classList.add('visible');
+        topicInput.focus();
+        return;
+      }
+      err.classList.remove('visible');
+      state.topicText = topic;
+      state.instagram = document.getElementById('instaInput').value.trim();
+      goStep(4);
+    }
+
+    function renderSummary() {
+      const box = document.getElementById('summaryRows');
+      const rows = [
+        ['سبک بصری', LABELS.styles[state.styleId] || state.styleId],
+        ['صداگذاری', LABELS.narration[state.narrationMode] || state.narrationMode],
+        ['لحن روایت', LABELS.tones[state.tone] || state.tone],
+        ['موضوع', state.topicText],
+        ['CTA پایانی', state.cta],
+        ['پیج اینستاگرام', state.instagram || 'ثبت نشده'],
+      ];
+      box.innerHTML = rows
+        .map(
+          ([k, v]) =>
+            `<div class="summary-row"><span class="summary-key">${k}</span><span class="summary-val">${String(v).replace(/</g, '&lt;')}</span></div>`
+        )
+        .join('');
+    }
+
+    function submitOrder() {
+      const payload = {
+        kind: 'reel_order_v1',
+        styleId: state.styleId,
+        narrationMode: state.narrationMode,
+        tone: state.tone,
+        topicText: state.topicText,
+        cta: state.cta,
+        instagram: state.instagram,
+      };
+      const serialized = JSON.stringify(payload);
+      if (tg && typeof tg.sendData === 'function') {
+        tg.sendData(serialized);
+        tg.close();
+      } else {
+        const toast = document.getElementById('previewToast');
+        toast.textContent = `Local preview payload:\n${JSON.stringify(payload, null, 2)}`;
+        toast.classList.add('visible');
+      }
+    }
+  </script>
+</body>
+</html>
