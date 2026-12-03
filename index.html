@@ -82,12 +82,59 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto;
       padding: 20px 16px 36px;
       display: flex;
       flex-direction: column;
       gap: 18px;
+    }
+
+    @media (min-width: 740px) {
+      .shell {
+        max-width: 1060px;
+        padding: 26px 24px 48px;
+      }
+      #styleCards.cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 1020px) {
+      #styleCards.cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .cat-tab {
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-tab.active {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.22), rgba(214, 178, 94, 0.08));
+      color: var(--gold-light);
+      border-color: rgba(214, 178, 94, 0.45);
     }
 
     /* Boutique Studio Header */
@@ -783,6 +830,584 @@
     .preview-toast.visible {
       display: block;
     }
+
+    /* Mode switcher & skill pills */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .mode-tab {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.22), rgba(214, 178, 94, 0.08));
+      color: var(--gold-light);
+      border: 1px solid rgba(214, 178, 94, 0.4);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+      direction: ltr;
+      justify-content: flex-end;
+    }
+
+    .skill-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+      letter-spacing: 0.01em;
+    }
+
+    .ref-pill {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(214, 178, 94, 0.3);
+      color: var(--gold-light);
+    }
+
+    .copy-prompt-btn {
+      margin-top: 10px;
+      width: 100%;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .prompt-box {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(7, 8, 11, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 11px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .mini-reel-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: inherit;
+    }
+
+    .preview-btn {
+      margin-top: 7px;
+      align-self: flex-start;
+      border: 1px solid rgba(214, 178, 94, 0.42);
+      background: rgba(214, 178, 94, 0.12);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(4, 6, 10, 0.86);
+      backdrop-filter: blur(12px);
+    }
+
+    .preview-modal.open {
+      display: flex;
+    }
+
+    .preview-dialog {
+      width: 100%;
+      max-width: 390px;
+      background: #0e1118;
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .preview-poster-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 62vh;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #06090f;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-poster-wrap img,
+    .preview-poster-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .preview-meta-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .encyclopedia-box {
+      background: var(--surface);
+      border: 1px solid rgba(214, 178, 94, 0.28);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .encyclopedia-box summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      list-style: none;
+    }
+
+    .encyclopedia-box summary::-webkit-details-marker { display: none; }
+
+    .enc-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .enc-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .enc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .enc-search {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(7, 8, 11, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .enc-search:focus { border-color: var(--border-gold); }
+
+    .enc-mode-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .enc-mode-btn.active {
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border-color: var(--border-gold);
+    }
+
+    .enc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 170px;
+      overflow-y: auto;
+      padding: 2px 0;
+    }
+
+    .enc-chip {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .enc-chip.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+
+    .mini-reel { position: relative; }
+    .mini-ratio-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      z-index: 2;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(7, 8, 11, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      direction: ltr;
+    }
+
+    .live-order-card {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .live-order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ecfdf5;
+    }
+    .live-log-pre {
+      background: rgba(7, 8, 11, 0.8);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #cbd5e1;
+      direction: ltr;
+      text-align: left;
+      max-height: 130px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .fusion-mixer {
+      background: linear-gradient(145deg, rgba(22, 26, 36, 0.92), rgba(14, 16, 23, 0.92));
+      border: 1px solid rgba(214, 178, 94, 0.36);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .fusion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .fusion-title { font-size: 13px; font-weight: 800; color: var(--gold-light); }
+    .fusion-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .fusion-summary {
+      font-size: 12px;
+      color: #e2e8f0;
+      background: rgba(7, 8, 11, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fusion-clear {
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      background: rgba(248, 113, 113, 0.12);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fusion-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .fusion-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+    .fusion-chip {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fusion-chip.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+    .fusion-preset {
+      border: 1px solid rgba(214, 178, 94, 0.35);
+      background: rgba(214, 178, 94, 0.1);
+      color: var(--gold-light);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-actions-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .fuse-btn {
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fuse-btn.active {
+      background: #10b981;
+      color: #022c22;
+      border-color: #34d399;
+    }
+
+    .orders-bar {
+      display: none;
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .orders-bar.visible { display: block; }
+    .orders-bar summary {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: #a7f3d0;
+      list-style: none;
+    }
+    .orders-bar summary::-webkit-details-marker { display: none; }
+    .orders-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .order-item {
+      background: rgba(7, 8, 11, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .order-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .order-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .order-badge.processing, .order-badge.queued {
+      background: rgba(214, 178, 94, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(214, 178, 94, 0.45);
+    }
+    .order-badge.completed {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+    }
+    .order-badge.failed {
+      background: rgba(248, 113, 113, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+    .order-badge.needs_action {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+    }
+    .order-alert {
+      font-size: 12px;
+      line-height: 1.6;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+    .order-topic {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .order-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #022c22;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .order-retry-btn {
+      border: 1px solid rgba(214, 178, 94, 0.45);
+      background: rgba(214, 178, 94, 0.14);
+      color: var(--gold-light);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+    }
+    .main-tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, rgba(214, 178, 94, 0.24), rgba(214, 178, 94, 0.08));
+      color: var(--gold-light);
+      border-color: rgba(214, 178, 94, 0.45);
+    }
+    .downloads-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .downloads-view.active { display: flex; }
+    .order-video-wrap {
+      width: 100%;
+      max-width: 260px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: #05070b;
+    }
+    .order-video-wrap video { width: 100%; display: block; max-height: 360px; }
+    .order-sheet-thumb {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -808,11 +1433,32 @@
       </div>
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        <span>ظرفیت فعال</span>
+        <span id="studioStatusText">ظرفیت فعال</span>
       </div>
     </header>
 
-    <nav class="stepper" aria-label="مراحل ثبت پروژه">
+    <div class="main-tabs" id="mainTabs">
+      <button type="button" class="main-tab-btn active" data-main-tab="create">✨ ساخت پروژه جدید</button>
+      <button type="button" class="main-tab-btn" data-main-tab="downloads" id="downloadsTabBtn">📥 پروژه‌ها و دانلودها (۰)</button>
+    </div>
+
+    <details class="orders-bar" id="ordersBar" open>
+      <summary>
+        <span>📦 آخرین وضعیت تولید و دانلود</span>
+        <span class="enc-badge" id="ordersCountBadge">۰ سفارش</span>
+      </summary>
+      <div class="orders-list" id="ordersList"></div>
+    </details>
+
+    <section class="downloads-view" id="downloadsView">
+      <div class="panel-head">
+        <h1 class="panel-title">📥 پروژه‌های ساخته‌شده و در حال تولید</h1>
+        <p class="panel-desc">وضعیت لحظه‌ای، پیش‌نمایش فریم‌ها و دکمه دانلود مستقیم ویدیوهای MP4.</p>
+      </div>
+      <div class="orders-list" id="downloadsFullList"></div>
+    </section>
+
+    <nav class="stepper" id="mainStepper" aria-label="مراحل ثبت پروژه">
       <div class="step-node active" data-step="1">
         <span class="step-bar"></span>
         <span class="step-label">۰۱ سبک</span>
@@ -834,73 +1480,61 @@
     <!-- Step 1: Visual Style -->
     <section class="panel active" id="step1">
       <div class="panel-head">
-        <h1 class="panel-title">کارگردانی بصری ریلز</h1>
-        <p class="panel-desc">زبان بصری پروژه را انتخاب کن تا موشن‌گرافی، پالت رنگ و تایپوگرافی دقیقاً روی آن چیده شود.</p>
+        <h1 class="panel-title">گالری ۲۶ سبک استودیو و انتخاب اسکیل</h1>
+        <p class="panel-desc">سبک دلخواه را با پیش‌نمایش واقعی ببین و انتخاب کن تا استودیو دقیقاً همان پایپ‌لاین اسکیل‌ها را فعال کند.</p>
       </div>
 
-      <div class="cards" id="styleCards">
-        <div class="style-card selected" data-value="auto">
-          <div class="mini-reel auto" aria-hidden="true"></div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-title">پیشنهاد کارگردان</span>
-              <span class="tag">انتخاب هوشمند</span>
-            </div>
-            <span class="card-sub">بهترین ترکیب بصری، ریتم و رنگ‌بندی دقیقاً متناسب با موضوع و مخاطب پیج شما.</span>
-          </div>
-          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        </div>
+      <div class="cat-tabs" id="catTabs" role="tablist" aria-label="دسته‌بندی هدف پروژه">
+        <button type="button" class="cat-tab active" data-cat="all">همه سبک‌ها (۲۶)</button>
+        <button type="button" class="cat-tab" data-cat="shop_sales">🛍️ فروش و شاپ (۴)</button>
+        <button type="button" class="cat-tab" data-cat="raw_edit">🎬 ادیت خام (۶)</button>
+        <button type="button" class="cat-tab" data-cat="storytelling">💬 استوری‌تلینگ و روایت (۵)</button>
+        <button type="button" class="cat-tab" data-cat="education_data">🧪 علمی و آموزش (۴)</button>
+        <button type="button" class="cat-tab" data-cat="viral_hooks">⚡ هوک، کوییز و گلیچ (۴)</button>
+        <button type="button" class="cat-tab" data-cat="brand_luxury">🎯 برند و لوکس (۳)</button>
+      </div>
 
-        <div class="style-card" data-value="science">
-          <div class="mini-reel science" aria-hidden="true">
-            <div class="mini-split"></div>
-            <div class="mini-bars">
-              <span style="height:45%"></span>
-              <span style="height:85%"></span>
-              <span style="height:65%"></span>
-              <span style="height:95%"></span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-title">علمی و مقایسه‌ای</span>
-              <span class="tag">ادیتوریال تیره</span>
-            </div>
-            <span class="card-sub">مقایسه دوحالتی، نمودارهای شفاف و گرافیک آناتومیک برای محتوای تخصصی ورزشی.</span>
-          </div>
-          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fusion-mixer" id="fusionMixer">
+        <div class="fusion-head">
+          <span class="fusion-title">🧬 میکسر تلفیق هوشمند سبک‌ها و اسکیل‌ها</span>
+          <span class="fusion-count" id="fusionSkillCount">۵ اسکیل ترکیبی فعال</span>
         </div>
-
-        <div class="style-card" data-value="kinetic">
-          <div class="mini-reel kinetic" aria-hidden="true">
-            <span class="k-line"></span>
-            <span class="k-line"></span>
-            <span class="k-line"></span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-title">تایپوگرافی پرانرژی</span>
-              <span class="tag">ریتم ضرب‌محور</span>
-            </div>
-            <span class="card-sub">هوک قوی در ۲ ثانیه اول و کات‌های دقیق منطبق با ضرب‌آهنگ موسیقی اختصاصی.</span>
-          </div>
-          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="fusion-summary" id="fusionSummary"></div>
+        <div class="fusion-row" id="fusionPresets">
+          <span class="fusion-label">تلفیق آماده:</span>
+          <button type="button" class="fusion-preset" data-preset="shop_viral">🔥 شاپ وایرال</button>
+          <button type="button" class="fusion-preset" data-preset="raw_pro">🎬 خامِ حرفه‌ای</button>
+          <button type="button" class="fusion-preset" data-preset="story_hook">💬 استوری اعتیادآور</button>
+          <button type="button" class="fusion-preset" data-preset="science_prestige">🧪 علمی پرستیژ</button>
         </div>
-
-        <div class="style-card" data-value="minimal">
-          <div class="mini-reel minimal" aria-hidden="true">
-            <div class="glass-card-mini"></div>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="card-title">مینیمال و لوکس</span>
-              <span class="tag">برندمحور</span>
-            </div>
-            <span class="card-sub">کارت‌های شیشه‌ای ظریف، فضای نفس‌کش بالا و زیبایی‌شناسی پرمیوم برای مربی‌ها.</span>
-          </div>
-          <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="fusion-row" id="fusionLayersRow">
+          <span class="fusion-label">لایه‌های تقویتی:</span>
+          <button type="button" class="fusion-chip" data-layer="caption-animation">زیرنویس کلمه‌به‌کلمه</button>
+          <button type="button" class="fusion-chip" data-layer="lower-thirds">نوار معرفی پایین تصویر</button>
+          <button type="button" class="fusion-chip" data-layer="beat-sound-effects">افکت صدای ضربه‌ای</button>
+          <button type="button" class="fusion-chip" data-layer="threejs">لایه‌های ۳D</button>
+          <button type="button" class="fusion-chip" data-layer="persian-editorial-typography">تایپوگرافی ادیتوریال</button>
+          <button type="button" class="fusion-chip" data-layer="motionmaxxing">موشن‌مکسینگ پرو</button>
         </div>
       </div>
+
+      <details class="encyclopedia-box" id="encyclopediaBox">
+        <summary>
+          <span>📚 دایره‌المعارف اسکیل‌ها و موتور تولید</span>
+          <span class="enc-badge" id="encStatsBadge">بارگذاری...</span>
+        </summary>
+        <div class="enc-body">
+          <div class="enc-controls">
+            <input type="search" class="enc-search" id="encSearchInput" placeholder="جستجوی اسکیل (مثلاً vox, cinetic, ghost, threejs...)" />
+            <button type="button" class="enc-mode-btn active" data-enc-mode="all">همه</button>
+            <button type="button" class="enc-mode-btn" data-enc-mode="raw_edit">ویدیوی خام</button>
+            <button type="button" class="enc-mode-btn" data-enc-mode="topic">موضوع و موشن</button>
+          </div>
+          <div class="enc-chips" id="encChips"></div>
+        </div>
+      </details>
+
+      <div class="cards" id="styleCards"></div>
 
       <div class="actions">
         <button class="btn btn-primary" type="button" onclick="goStep(2)">مرحله بعد: صدا و لحن ←</button>
@@ -993,6 +1627,11 @@
         </div>
       </div>
 
+      <div class="field-block" id="rawVideoField" style="display:none;">
+        <label class="field-label" for="rawVideoInput">مسیر فایل ویدیوی خام (برای اجرای لوکال — در تلگرام ویدیو را داخل چت بفرستید)</label>
+        <input id="rawVideoInput" type="text" placeholder="C:\Users\saman\Downloads\raw-video.mp4" dir="ltr" style="text-align:left;" />
+      </div>
+
       <div class="field-block">
         <label class="field-label" for="instaInput">آیدی اینستاگرام (برای هماهنگی برند — اختیاری)</label>
         <input id="instaInput" type="text" placeholder="@your_studio_page" dir="ltr" style="text-align:left;" />
@@ -1033,6 +1672,22 @@
     </section>
   </main>
 
+  <div class="preview-modal" id="previewModal" aria-hidden="true">
+    <div class="preview-dialog">
+      <div class="preview-poster-wrap">
+        <img id="previewModalImg" src="" alt="Style preview" />
+        <video id="previewModalVideo" playsinline autoplay loop muted controls style="display:none;"></video>
+      </div>
+      <div class="preview-meta-title" id="previewModalTitle"></div>
+      <div class="skill-pills" id="previewModalSkills"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" type="button" onclick="closePreviewModal()">بستن</button>
+        <button class="btn btn-primary" type="button" id="previewModalSelectBtn">انتخاب این سبک</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="encyclopedia-data.js"></script>
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -1042,22 +1697,95 @@
       if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#07080B');
     }
 
+    const STYLE_CATALOG = [
+      // 1. Raw Edit (6)
+      { id:'raw_director', mode:'raw_edit', cat:'raw_edit', preview:'previews/raw_director.webp', title:'کارگردان هوشمند ۴ حالته', tag:'ادیت کامل خام', desc:'اتاق واقعی + تایپوگرافی پشت سر، اسپلیت ۵۰/۵۰، B-roll مرفینگ و نمای تنفس.', skills:['ghost-editor','claude-shorts','motion-broll','object-separation','beat-sound-effects'], ref:'@beniimedia + @theopenstack' },
+      { id:'raw_depth_typo', mode:'raw_edit', cat:'raw_edit', preview:'previews/raw_depth_typo.webp', title:'اتاق واقعی + تایپوگرافی پشت سوژه', tag:'سبک @beniimedia', desc:'حفظ پس‌زمینه واقعی گوینده و متن غول‌پیکر دو‌رنگ پشت بدن با روتوسکوپی.', skills:['ghost-editor','object-separation','persian-editorial-typography','beat-sound-effects'], ref:'@beniimedia' },
+      { id:'raw_split_science', mode:'raw_edit', cat:'raw_edit', preview:'previews/raw_split_science.webp', title:'اسپلیت‌اسکرین ۵۰/۵۰ علمی', tag:'سبک @theopenstack', desc:'نیمه بالا نمودار و B-roll متحرک، نوار زیرنویس #23E0B4 وسط، نیمه پایین گوینده.', skills:['ghost-editor','motion-broll','bang-motion','beat-sound-effects'], ref:'@theopenstack' },
+      { id:'raw_prestige_cut', mode:'raw_edit', cat:'raw_edit', preview:'previews/raw_prestige_cut.webp', title:'پرستیژ تک‌لوکیشن (W / M / C)', tag:'سبک Dd4G6hHoCgQ', desc:'سوییچ کادر Wide / Medium / Close-Up هر ۴–۵ ثانیه + هندسه شیشه‌ای مینیمال.', skills:['ghost-editor','claude-shorts','bang-motion','beat-sound-effects'], ref:'Dd4G6hHoCgQ' },
+      { id:'raw_brand_app', mode:'raw_edit', cat:'shop_sales', preview:'previews/raw_brand_app.webp', title:'برندمحور + اسکرین‌رکورد اپ', tag:'سبک DfzxUjKNvY2', desc:'هاله رنگ برند پشت سر در هوک، اسکرین‌رکورد متحرک اپ و CTA عددی بزرگ.', skills:['ghost-editor','remotion','persian-editorial-typography','beat-sound-effects'], ref:'DfzxUjKNvY2' },
+      { id:'raw_pov_trust', mode:'raw_edit', cat:'raw_edit', preview:'previews/raw_pov_trust.webp', title:'سلفی / POV اعتمادساز', tag:'سبک Dfz0PpXgenr', desc:'تک‌برداشت صمیمی یا POV با کپسول اطلاعاتی بالا و بنر CTA ثابت در انتها.', skills:['ghost-editor','persian-editorial-typography','beat-sound-effects'], ref:'Dfz0PpXgenr' },
+
+      // 2. Motion & Viral Hooks
+      { id:'kinetic', mode:'motion', cat:'viral_hooks', preview:'previews/kinetic.webp', previewVideo:'previews/kinetic.mp4', title:'تایپوگرافی سینتیک پرانرژی', tag:'Bang Motion', desc:'هوک قوی در ۲ ثانیه اول، پارالاکس سوژه پشت متن و کات‌های منطبق با ضرب‌آهنگ.', skills:['bang-motion','motionmaxxing','gsap','persian-editorial-typography','beat-sound-effects'], ref:'DfzxUjKNvY2' },
+      { id:'auto', mode:'motion', cat:'brand_luxury', preview:'previews/auto.webp', title:'پیشنهاد کارگردان', tag:'انتخاب هوشمند', desc:'بهترین ترکیب بصری، ریتم و اسکیل‌ها دقیقاً متناسب با موضوع و مخاطب پیج شما.', skills:['reel-lab','hyperframes','bang-motion','motionmaxxing','beat-sound-effects'], ref:'' },
+      { id:'minimal', mode:'motion', cat:'brand_luxury', preview:'previews/minimal.webp', title:'مینیمال و لوکس', tag:'برندمحور', desc:'کارت‌های شیشه‌ای ظریف، فضای نفس‌کش بالا و زیبایی‌شناسی پرمیوم برای مربی‌ها.', skills:['hyperframes','motion-principles','minimalistic-graphics','beat-sound-effects'], ref:'Dd4G6hHoCgQ' },
+      { id:'swiss_grid', mode:'motion', cat:'brand_luxury', preview:'previews/swiss_grid.webp', title:'گرید سوئیسی ادیتوریال', tag:'Swiss Grid', desc:'ساختار شبکه‌ای تمیز، کنتراست کرم و مشکی و تیترهای غول‌پیکر شماره‌دار.', skills:['ghost-editor','bang-motion','persian-editorial-typography','beat-sound-effects'], ref:'swiss-grid' },
+
+      // 3. Science, Anatomy & Data
+      { id:'science', mode:'motion', cat:'education_data', preview:'previews/science.webp', title:'علمی و آناتومی ۳D', tag:'ادیتوریال + 3D', desc:'آناتومی سه‌بعدی واقعی با هایلایت فیبرهای عضلانی و کارت شیشه‌ای داده‌های EMG.', skills:['hyperframes','threejs','threejs-studio','anything2explainer','beat-sound-effects'], ref:'@theopenstack' },
+      { id:'data_story', mode:'motion', cat:'education_data', preview:'previews/data_story.webp', title:'داستان‌گویی با دیتا و EMG', tag:'Data Story', desc:'مقایسه تمرین‌ها با نمودارهای آزمایشگاهی متحرک، منبع علمی و نتیجه‌گیری شفاف.', skills:['hyperframes','graph','motion-broll','persian-editorial-typography','beat-sound-effects'], ref:'data-story' },
+      { id:'hologram_hud', mode:'motion', cat:'education_data', preview:'previews/hologram_hud.webp', title:'هولوگرام HUD بیومکانیک', tag:'Hologram HUD', desc:'اسکن نوری روی حرکت یا عضله با خطوط تارگت، زاویه‌سنج و تله‌متری علمی.', skills:['threejs','threejs-shaders','gsap','beat-sound-effects'], ref:'hologram-hud' },
+      { id:'whiteboard', mode:'motion', cat:'education_data', preview:'previews/whiteboard.webp', title:'تخته آموزشی روشن', tag:'Whiteboard', desc:'فضای روشن و خوانا برای آموزش‌های تغذیه، گوارش، مکانیزم بدن و فرمول‌ها.', skills:['bang-motion','anything2explainer','canvas-procedural-animation','persian-editorial-typography','beat-sound-effects'], ref:'whiteboard' },
+
+      // 4. Storytelling, Doc & Podcast
+      { id:'kinetic_doc', mode:'motion', cat:'storytelling', preview:'previews/kinetic_doc.webp', title:'مستند سینتیک و پرونده', tag:'Kinetic Doc', desc:'فضای مستند تیره با تایم‌کد، مهر پرونده و روایت عمیق برای افشاگری‌های ورزشی.', skills:['ghost-editor','vox-director','bang-motion','persian-editorial-typography','beat-sound-effects'], ref:'kinetic-doc' },
+      { id:'news_package', mode:'motion', cat:'viral_hooks', preview:'previews/news_package.webp', title:'پکیج خبری و پژوهش روز', tag:'News Package', desc:'بریکینگ‌نیوز مدرن برای معرفی پژوهش‌های جدید، ترندها و تیترهای فوری.', skills:['hyperframes','persian-editorial-typography','beat-sound-effects'], ref:'news-package' },
+      { id:'result_podcast', mode:'motion', cat:'storytelling', preview:'previews/result_podcast.webp', title:'پادکست و موج صدا', tag:'Result Podcast', desc:'مناسب بخش‌های طلایی پادکست، ویس مربی یا نقل‌قول‌های جنجالی با ویوفرم.', skills:['ghost-editor','beat-sound-effects','persian-editorial-typography'], ref:'result-podcast' },
+
+      // 5. Shop, Promo, Collage & Character
+      { id:'product_page', mode:'motion', cat:'shop_sales', preview:'previews/product_page.webp', title:'پرومو اپ و محصول', tag:'Product Launch', desc:'نمایش سینمایی گوشی و اپ همراه با کپسول‌های ویژگی و CTA دانلود.', skills:['remotion','video-shotcraft','cinetic','bang-motion','threejs','beat-sound-effects'], ref:'product-page' },
+      { id:'tactile_paper', mode:'motion', cat:'storytelling', preview:'previews/tactile_paper.webp', title:'کلاژ کاغذی (سبک Vox)', tag:'Tactile Paper', desc:'بافت کاغذ پاره‌شده، هایلایت ماژیکی نئون و برش‌های آناتومیک خلاقانه.', skills:['vox-director','bang-motion','canvas-generative','persian-editorial-typography','beat-sound-effects'], ref:'tactile-paper' },
+      { id:'character_story', mode:'motion', cat:'storytelling', preview:'previews/character_story.webp', title:'داستان و کاراکتر مربی', tag:'انیمیشن کاراکتر', desc:'روایت داستانی با کاراکتر مربی، حباب گفتگو و دیالوگ‌های آموزشی جذاب.', skills:['svg-character-animation','kurzgesagt','stick-figure','canvas-procedural-animation','gsap','beat-sound-effects'], ref:'character-rigging' },
+
+      // 6. Client & Shop Showcase Styles (6)
+      { id:'chat_story', mode:'motion', cat:'storytelling', preview:'previews/chat_story.webp', title:'قالب چت و داستان پیام‌به‌پیام', tag:'Text Message', desc:'گفتگوی مربی و شاگرد با حباب‌های پیام متحرک، صدای نوتیف و ریتم سریع.', skills:['text-message-animation','bang-motion','persian-editorial-typography','beat-sound-effects'], ref:'@salitricks' },
+      { id:'countdown_quiz', mode:'motion', cat:'viral_hooks', preview:'previews/countdown_quiz.webp', title:'کوییز شمارش معکوس و تعاملی', tag:'Interactive Quiz', desc:'پرسش چالشی با تایمر معکوس ۳ ثانیه‌ای، گزینه‌های تعاملی و نمایش جواب درست.', skills:['countdown-video','caption-animation','bang-motion','beat-sound-effects'], ref:'@salitricks' },
+      { id:'ranking_tier', mode:'motion', cat:'shop_sales', preview:'previews/ranking_tier.webp', title:'جدول رتبه‌بندی و مقایسه (Tier List)', tag:'Tier List', desc:'رتبه‌بندی حرکات، مکمل‌ها یا محصولات از S تا C با کارت‌های متحرک.', skills:['chart-animation','animated-infographic','persian-editorial-typography','beat-sound-effects'], ref:'@salitricks' },
+      { id:'shop_exploded', mode:'motion', cat:'shop_sales', preview:'previews/shop_exploded.webp', title:'شاپ، سه‌بعدی محصول و آفر فروش', tag:'E-Commerce 3D', desc:'معرفی محصول فروشگاهی با نمای لایه‌باز، برچسب ویژگی، تخفیف و CTA خرید.', skills:['product-demo-video','ad-creative-video','threejs','beat-sound-effects'], ref:'@salitricks' },
+      { id:'glitch_vhs', mode:'motion', cat:'viral_hooks', preview:'previews/glitch_vhs.webp', title:'پکیج گلیچ و دوربین VHS', tag:'Glitch / Retro', desc:'تیترهای چندرنگ RGB، پرش افقی، گرین فیلم و نمای دوربین VHS پرانرژی.', skills:['motionmaxxing','after-effects','color-motion','beat-sound-effects'], ref:'@salitricks' },
+      { id:'video_markup', mode:'raw_edit', cat:'raw_edit', preview:'previews/video_markup.webp', title:'نشانه‌گذاری ماژیکی و نوار معرفی', tag:'Markup + Lower3rd', desc:'هایلایت ماژیکی، فلش و دایره روی ویدیوی خام + نوار معرفی پایین تصویر و زیرنویس.', skills:['talking-head-b-roll','lower-thirds','caption-animation','ghost-editor'], ref:'@salitricks' },
+    ];
+
     const state = {
       step: 1,
-      styleId: 'auto',
+      category: 'all',
+      mode: 'raw_edit',
+      styleId: 'raw_director',
+      secondaryStyleId: '',
+      fusionLayers: [],
       narrationMode: 'narrated',
       tone: 'editorial',
       topicText: '',
+      rawVideoPath: '',
       cta: 'ذخیره و ارسال برای دوستت',
       instagram: '',
     };
 
+    const FUSION_PRESETS = {
+      shop_viral: { styleId: 'shop_exploded', secondaryStyleId: 'countdown_quiz', layers: ['beat-sound-effects', 'caption-animation'] },
+      raw_pro: { styleId: 'raw_director', secondaryStyleId: 'video_markup', layers: ['caption-animation', 'lower-thirds'] },
+      story_hook: { styleId: 'chat_story', secondaryStyleId: 'kinetic', layers: ['beat-sound-effects', 'motionmaxxing'] },
+      science_prestige: { styleId: 'science', secondaryStyleId: 'whiteboard', layers: ['persian-editorial-typography', 'threejs'] },
+    };
+
+    function getMergedSkills() {
+      const primary = getStyleObj(state.styleId);
+      const secondary = state.secondaryStyleId && state.secondaryStyleId !== state.styleId ? getStyleObj(state.secondaryStyleId) : null;
+      return [...new Set([...(primary.skills || []), ...(secondary ? secondary.skills || [] : []), ...(state.fusionLayers || [])])];
+    }
+
+    function renderFusionMixer() {
+      const sumEl = document.getElementById('fusionSummary');
+      const countEl = document.getElementById('fusionSkillCount');
+      if (!sumEl || !countEl) return;
+      const primary = getStyleObj(state.styleId);
+      const secondary = state.secondaryStyleId && state.secondaryStyleId !== state.styleId ? getStyleObj(state.secondaryStyleId) : null;
+      const merged = getMergedSkills();
+      countEl.textContent = `${merged.length} اسکیل ترکیبی فعال`;
+      sumEl.innerHTML = `
+        <span><strong>اصلی:</strong> ${primary.title}${secondary ? ` &nbsp;+&nbsp; <strong>تلفیق:</strong> ${secondary.title}` : ' &nbsp;|&nbsp; <span style="color:var(--muted)">برای ترکیب دو سبک، روی «+ تلفیق» هر کارت بزن</span>'}</span>
+        ${secondary ? '<button type="button" class="fusion-clear" id="clearFusionBtn">حذف تلفیق ×</button>' : ''}
+      `;
+      document.querySelectorAll('#fusionLayersRow [data-layer]').forEach((btn) => {
+        btn.classList.toggle('active', state.fusionLayers.includes(btn.dataset.layer));
+      });
+    }
+
     const LABELS = {
-      styles: {
-        auto: 'پیشنهاد کارگردان',
-        science: 'علمی و مقایسه‌ای',
-        kinetic: 'تایپوگرافی پرانرژی',
-        minimal: 'مینیمال و لوکس',
+      modes: {
+        motion: 'موشن‌گرافی کامل',
+        raw_edit: 'ادیت ویدیوی خام',
       },
       narration: {
         narrated: 'نریشن فارسی + موسیقی اختصاصی',
@@ -1069,6 +1797,213 @@
         energetic: 'پرانرژی و انگیزشی',
       },
     };
+
+    function getStyleObj(id) {
+      return STYLE_CATALOG.find((s) => s.id === id) || STYLE_CATALOG[0];
+    }
+
+    function miniThumbHtml(s) {
+      if (s.preview) {
+        return `<div class="mini-reel" aria-hidden="true"><span class="mini-ratio-badge">9:16</span><img class="mini-reel-img" src="${s.preview}" alt="${s.title}" /></div>`;
+      }
+      const kind = s.thumb;
+      if (kind === 'science') {
+        return `<div class="mini-reel science" aria-hidden="true"><div class="mini-split"></div><div class="mini-bars"><span style="height:45%"></span><span style="height:85%"></span><span style="height:65%"></span><span style="height:95%"></span></div></div>`;
+      }
+      if (kind === 'kinetic') {
+        return `<div class="mini-reel kinetic" aria-hidden="true"><span class="k-line"></span><span class="k-line"></span><span class="k-line"></span></div>`;
+      }
+      if (kind === 'minimal') {
+        return `<div class="mini-reel minimal" aria-hidden="true"><div class="glass-card-mini"></div></div>`;
+      }
+      return `<div class="mini-reel auto" aria-hidden="true"></div>`;
+    }
+
+    function openPreviewModal(styleId) {
+      const s = getStyleObj(styleId);
+      if (!s || !s.preview) return;
+      const imgEl = document.getElementById('previewModalImg');
+      const vidEl = document.getElementById('previewModalVideo');
+      if (s.previewVideo) {
+        imgEl.style.display = 'none';
+        vidEl.style.display = 'block';
+        vidEl.poster = s.preview;
+        vidEl.src = s.previewVideo;
+        vidEl.currentTime = 0;
+        vidEl.play().catch(() => {});
+      } else {
+        vidEl.pause();
+        vidEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.src = s.preview;
+      }
+      document.getElementById('previewModalTitle').textContent = s.title;
+      const pills = s.skills.map((sk) => `<span class="skill-pill">${sk}</span>`).join('');
+      const refBadge = s.ref ? `<span class="ref-pill" dir="ltr">Ref: ${s.ref}</span>` : '';
+      document.getElementById('previewModalSkills').innerHTML = refBadge + pills;
+      document.getElementById('previewModalSelectBtn').onclick = () => {
+        state.styleId = s.id;
+        renderStyleCards();
+        closePreviewModal();
+      };
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreviewModal() {
+      const vidEl = document.getElementById('previewModalVideo');
+      if (vidEl) vidEl.pause();
+      document.getElementById('previewModal').classList.remove('open');
+    }
+
+    document.getElementById('previewModal').addEventListener('click', (e) => {
+      if (e.target.id === 'previewModal') closePreviewModal();
+    });
+
+    function renderStyleCards() {
+      const container = document.getElementById('styleCards');
+      let items = state.category === 'all' ? STYLE_CATALOG : STYLE_CATALOG.filter((s) => s.cat === state.category);
+      if (state.skillFilter) {
+        const filtered = items.filter((s) => s.skills.includes(state.skillFilter));
+        if (filtered.length) items = filtered;
+      }
+      if (!items.some((s) => s.id === state.styleId)) {
+        state.styleId = items[0].id;
+      }
+      const activeStyle = getStyleObj(state.styleId);
+      state.mode = activeStyle.mode;
+      document.getElementById('rawVideoField').style.display = state.mode === 'raw_edit' ? 'flex' : 'none';
+
+      container.innerHTML = items
+        .map((s) => {
+          const selectedCls = s.id === state.styleId ? 'selected' : '';
+          const pills = s.skills.map((sk) => `<span class="skill-pill">${sk}</span>`).join('');
+          const refBadge = s.ref ? `<span class="ref-pill" dir="ltr">Ref: ${s.ref}</span>` : '';
+          const previewBtn = s.preview
+            ? `<button type="button" class="preview-btn" data-preview="${s.id}" onclick="event.stopPropagation(); openPreviewModal('${s.id}')">${s.previewVideo ? '▶ پیش‌نمایش ویدیویی' : '👁 پیش‌نمایش'}</button>`
+            : '';
+          const isFused = state.secondaryStyleId === s.id;
+          const fuseBtn = s.id !== state.styleId
+            ? `<button type="button" class="fuse-btn ${isFused ? 'active' : ''}" data-fuse="${s.id}" onclick="event.stopPropagation(); toggleFusionStyle('${s.id}')">${isFused ? '✓ تلفیق شد' : '+ تلفیق'}</button>`
+            : '';
+          return `
+            <div class="style-card ${selectedCls}" data-value="${s.id}">
+              ${miniThumbHtml(s)}
+              <div class="card-body">
+                <div class="card-top">
+                  <span class="card-title">${s.title}</span>
+                  <span class="tag">${s.tag}</span>
+                </div>
+                <span class="card-sub">${s.desc}</span>
+                <div class="skill-pills">${refBadge}${pills}</div>
+                <div class="card-actions-row">${previewBtn}${fuseBtn}</div>
+              </div>
+              <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            </div>`;
+        })
+        .join('');
+      renderFusionMixer();
+    }
+
+    function toggleFusionStyle(id) {
+      state.secondaryStyleId = state.secondaryStyleId === id ? '' : id;
+      renderStyleCards();
+    }
+
+    document.getElementById('catTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-cat]');
+      if (!tab) return;
+      state.category = tab.dataset.cat;
+      document.querySelectorAll('#catTabs .cat-tab').forEach((el) => {
+        el.classList.toggle('active', el.dataset.cat === state.category);
+      });
+      renderStyleCards();
+      if (tg && tg.HapticFeedback) {
+        try { tg.HapticFeedback.selectionChanged(); } catch {}
+      }
+    });
+
+    document.getElementById('styleCards').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-value]');
+      if (!card) return;
+      const picked = getStyleObj(card.dataset.value);
+      state.mode = picked.mode;
+      if (state.secondaryStyleId === picked.id) state.secondaryStyleId = '';
+      document.getElementById('rawVideoField').style.display = state.mode === 'raw_edit' ? 'flex' : 'none';
+      renderStyleCards();
+    });
+
+    document.getElementById('fusionMixer').addEventListener('click', (e) => {
+      if (e.target.id === 'clearFusionBtn') {
+        state.secondaryStyleId = '';
+        renderStyleCards();
+        return;
+      }
+      const presetBtn = e.target.closest('[data-preset]');
+      if (presetBtn) {
+        const p = FUSION_PRESETS[presetBtn.dataset.preset];
+        if (p) {
+          state.category = 'all';
+          document.querySelectorAll('#catTabs .cat-tab').forEach((el) => el.classList.toggle('active', el.dataset.cat === 'all'));
+          state.styleId = p.styleId;
+          state.secondaryStyleId = p.secondaryStyleId;
+          state.fusionLayers = [...p.layers];
+          renderStyleCards();
+        }
+        return;
+      }
+      const layerBtn = e.target.closest('[data-layer]');
+      if (layerBtn) {
+        const l = layerBtn.dataset.layer;
+        if (state.fusionLayers.includes(l)) state.fusionLayers = state.fusionLayers.filter((x) => x !== l);
+        else state.fusionLayers.push(l);
+        renderFusionMixer();
+      }
+    });
+
+    renderStyleCards();
+
+    (function initEncyclopedia() {
+      const enc = window.STUDIO_ENCYCLOPEDIA;
+      const badge = document.getElementById('encStatsBadge');
+      const chipsEl = document.getElementById('encChips');
+      const searchEl = document.getElementById('encSearchInput');
+      if (!enc || !badge || !chipsEl || !searchEl) return;
+
+      let encMode = 'all';
+      badge.textContent = `${enc.stats.installedVideoSkills} اسکیل فعال • ${enc.stats.externalIndexedSkills} مخزن گیت‌هاب`;
+
+      function renderChips() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const list = (enc.installedSkills || []).filter((sk) => {
+          if (encMode !== 'all' && !(sk.modes || []).includes(encMode)) return false;
+          if (q && !sk.id.toLowerCase().includes(q) && !sk.description.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        chipsEl.innerHTML = list.slice(0, 80).map((sk) => {
+          const active = state.skillFilter === sk.id ? 'active' : '';
+          return `<button type="button" class="enc-chip ${active}" data-enc-skill="${sk.id}" title="${sk.description.replace(/"/g, '&quot;')}">${sk.id}</button>`;
+        }).join('') || '<span style="font-size:12px;color:var(--muted);">موردی پیدا نشد</span>';
+      }
+
+      searchEl.addEventListener('input', renderChips);
+      document.getElementById('encyclopediaBox').addEventListener('click', (e) => {
+        const modeBtn = e.target.closest('[data-enc-mode]');
+        if (modeBtn) {
+          encMode = modeBtn.dataset.encMode;
+          document.querySelectorAll('[data-enc-mode]').forEach((b) => b.classList.toggle('active', b === modeBtn));
+          renderChips();
+          return;
+        }
+        const chip = e.target.closest('[data-enc-skill]');
+        if (chip) {
+          const id = chip.dataset.encSkill;
+          state.skillFilter = state.skillFilter === id ? '' : id;
+          renderChips();
+          renderStyleCards();
+        }
+      });
+      renderChips();
+    })();
 
     function bindSingleSelect(containerId, stateKey) {
       const container = document.getElementById(containerId);
@@ -1121,17 +2056,27 @@
       }
       err.classList.remove('visible');
       state.topicText = topic;
+      state.rawVideoPath = document.getElementById('rawVideoInput').value.trim();
       state.instagram = document.getElementById('instaInput').value.trim();
       goStep(4);
     }
 
     function renderSummary() {
       const box = document.getElementById('summaryRows');
+      const styleObj = getStyleObj(state.styleId);
+      const secondaryObj = state.secondaryStyleId && state.secondaryStyleId !== state.styleId ? getStyleObj(state.secondaryStyleId) : null;
+      const mergedSkills = getMergedSkills();
       const rows = [
-        ['سبک بصری', LABELS.styles[state.styleId] || state.styleId],
+        ['نوع پروژه', LABELS.modes[state.mode] || state.mode],
+        ['سبک اصلی', styleObj.title],
+        ...(secondaryObj ? [['+ سبک تلفیقی', secondaryObj.title]] : []),
+        ...(state.fusionLayers.length ? [['لایه‌های تقویتی', state.fusionLayers.join(' + ')]] : []),
+        ['اسکیل‌های فعال', `${mergedSkills.length} اسکیل: ${mergedSkills.join(' + ')}`],
+        ...(styleObj.ref ? [['الگوی رفرنس', styleObj.ref]] : []),
         ['صداگذاری', LABELS.narration[state.narrationMode] || state.narrationMode],
         ['لحن روایت', LABELS.tones[state.tone] || state.tone],
         ['موضوع', state.topicText],
+        ...(state.mode === 'raw_edit' ? [['فایل ویدیوی خام', state.rawVideoPath || 'ارسال در چت / نامشخص']] : []),
         ['CTA پایانی', state.cta],
         ['پیج اینستاگرام', state.instagram || 'ثبت نشده'],
       ];
@@ -1143,25 +2088,263 @@
         .join('');
     }
 
-    function submitOrder() {
+    function buildLocalStudioPrompt(payload, styleObj) {
+      const merged = payload.skills || styleObj.skills;
+      const skillPaths = merged.map((s) => `.agents/skills/${s}/SKILL.md`).join(' ، ');
+      const secondaryObj = payload.secondaryStyleId ? getStyleObj(payload.secondaryStyleId) : null;
+      return [
+        `یک پروژه ${LABELS.modes[payload.mode]} با سبک اصلی «${styleObj.title}»${secondaryObj ? ` در تلفیق با «${secondaryObj.title}»` : ''} بساز.`,
+        styleObj.ref ? `الگوی رفرنس: ${styleObj.ref} (طبق docs/social-agent/reference-patterns.md)` : '',
+        `اسکیل‌های الزامی (${merged.length}): ${skillPaths}`,
+        `موضوع / بریف: ${payload.topicText}`,
+        payload.rawVideoPath ? `مسیر ویدیوی خام: ${payload.rawVideoPath}` : '',
+        `صداگذاری: ${LABELS.narration[payload.narrationMode]} | لحن: ${LABELS.tones[payload.tone]} | CTA: ${payload.cta}`,
+        payload.instagram ? `پیج اینستاگرام: ${payload.instagram}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    const STUDIO_API_BASE = location.protocol.startsWith('http') ? '' : 'http://127.0.0.1:3399';
+    let studioServerOnline = false;
+    let activePollTimer = null;
+    let ordersListPollTimer = null;
+
+    async function retryStudioOrder(orderId) {
+      try {
+        await fetch(`${STUDIO_API_BASE}/api/studio/orders/${encodeURIComponent(orderId)}/retry`, { method: 'POST' });
+        await loadStudioOrders();
+      } catch {}
+    }
+
+    async function cancelStudioOrder(orderId) {
+      try {
+        await fetch(`${STUDIO_API_BASE}/api/studio/orders/${encodeURIComponent(orderId)}/cancel`, { method: 'POST' });
+        await loadStudioOrders();
+      } catch {}
+    }
+
+    function switchMainTab(tab) {
+      const isDl = tab === 'downloads';
+      document.querySelectorAll('#mainTabs [data-main-tab]').forEach((b) => b.classList.toggle('active', b.dataset.mainTab === tab));
+      const dlView = document.getElementById('downloadsView');
+      const stepper = document.getElementById('mainStepper');
+      if (dlView) dlView.classList.toggle('active', isDl);
+      if (stepper) stepper.style.display = isDl ? 'none' : '';
+      document.querySelectorAll('section.panel').forEach((p) => {
+        if (isDl) p.classList.remove('active');
+        else p.classList.toggle('active', p.id === `step${state.step}`);
+      });
+    }
+
+    document.getElementById('mainTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-main-tab]');
+      if (btn) switchMainTab(btn.dataset.mainTab);
+    });
+
+    function renderOrderCardHtml(o, detailed = false) {
+      const mins = Math.max(0, Math.round((Date.now() - new Date(o.createdAt).getTime()) / 60000));
+      const stageText = o.stage || (o.status === 'completed' ? '✅ آماده دانلود' : o.status === 'failed' ? '❌ متوقف / خطا' : '⚙️ در حال ساخت...');
+      const filesInfo = o.fileCount ? ` • ${o.fileCount} فایل` : '';
+      const dl = o.outputUrl
+        ? `<a class="order-download-btn" href="${STUDIO_API_BASE}${o.outputUrl}" download target="_blank">⬇️ دانلود ویدیو (MP4)</a>`
+        : '';
+      const cancelBtn = o.status === 'processing' || o.status === 'queued'
+        ? `<button type="button" class="order-retry-btn" onclick="cancelStudioOrder('${o.id}')">⏹ لغو ساخت</button>`
+        : '';
+      const retry = o.status === 'failed'
+        ? `<button type="button" class="order-retry-btn" onclick="retryStudioOrder('${o.id}')">🔄 تلاش مجدد</button>`
+        : o.status === 'needs_action'
+          ? `<button type="button" class="order-retry-btn" onclick="retryStudioOrder('${o.id}')">▶️ انجام دادم، ادامه ساخت</button>`
+          : '';
+      const alertBox = (o.actionRequired || o.error)
+        ? `<div class="order-alert">${String(o.actionRequired || o.error).replace(/</g, '&lt;')}</div>`
+        : '';
+      const media = detailed
+        ? `${o.outputUrl ? `<div class="order-video-wrap"><video controls playsinline preload="metadata" src="${STUDIO_API_BASE}${o.outputUrl}"></video></div>` : ''}${!o.outputUrl && o.contactSheetUrl ? `<img class="order-sheet-thumb" src="${STUDIO_API_BASE}${o.contactSheetUrl}" alt="Contact sheet" />` : ''}`
+        : '';
+      return `
+        <div class="order-item">
+          <div class="order-item-top">
+            <span>${o.styleTitle || o.styleId}${o.secondaryStyleTitle ? ` + ${o.secondaryStyleTitle}` : ''} <span dir="ltr" style="color:var(--muted);font-size:11px;">(${o.id})</span></span>
+            <span class="order-badge ${o.status}">${stageText} • ${mins}د${filesInfo}</span>
+          </div>
+          <div class="order-topic">${String(o.topicText || '').slice(0, 120).replace(/</g, '&lt;')}</div>
+          ${alertBox}
+          ${media}
+          ${(dl || cancelBtn || retry) ? `<div class="order-actions">${dl}${cancelBtn}${retry}</div>` : ''}
+        </div>`;
+    }
+
+    async function loadStudioOrders() {
+      const bar = document.getElementById('ordersBar');
+      const listEl = document.getElementById('ordersList');
+      const fullEl = document.getElementById('downloadsFullList');
+      const countEl = document.getElementById('ordersCountBadge');
+      const tabBtn = document.getElementById('downloadsTabBtn');
+      if (!bar || !listEl || !countEl) return;
+      try {
+        const res = await fetch(`${STUDIO_API_BASE}/api/studio/orders`, { signal: AbortSignal.timeout(2500) });
+        if (!res.ok) return;
+        const data = await res.json();
+        const orders = (data && data.orders) || [];
+        if (tabBtn) tabBtn.textContent = `📥 پروژه‌ها و دانلودها (${orders.length})`;
+        if (!orders.length) {
+          bar.classList.remove('visible');
+          if (fullEl) fullEl.innerHTML = '<div style="font-size:13px;color:var(--muted);">هنوز سفارشی ثبت نشده است.</div>';
+          return;
+        }
+        bar.classList.add('visible');
+        countEl.textContent = `${orders.length} سفارش`;
+        listEl.innerHTML = orders.slice(0, 3).map((o) => renderOrderCardHtml(o, false)).join('');
+        if (fullEl) fullEl.innerHTML = orders.map((o) => renderOrderCardHtml(o, true)).join('');
+
+        const hasActive = orders.some((o) => o.status === 'queued' || o.status === 'processing');
+        if (hasActive && !ordersListPollTimer) {
+          ordersListPollTimer = setInterval(loadStudioOrders, 5000);
+        } else if (!hasActive && ordersListPollTimer) {
+          clearInterval(ordersListPollTimer);
+          ordersListPollTimer = null;
+        }
+      } catch {}
+    }
+
+    const isTelegramEnv = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+
+    (async function checkStudioHealth() {
+      if (isTelegramEnv) {
+        const mt = document.getElementById('mainTabs');
+        const ob = document.getElementById('ordersBar');
+        if (mt) mt.style.display = 'none';
+        if (ob) ob.style.display = 'none';
+        return;
+      }
+      try {
+        const res = await fetch(`${STUDIO_API_BASE}/api/studio/health`, { signal: AbortSignal.timeout(1800) });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok) {
+          studioServerOnline = true;
+          const statusEl = document.getElementById('studioStatusText');
+          if (statusEl) statusEl.textContent = 'موتور خودکار لوکال متصل';
+          loadStudioOrders();
+        }
+      } catch {}
+    })();
+
+    function renderLiveOrderBox(toast, order, promptText) {
+      const statusMap = {
+        queued: '⏳ در صف تولید',
+        processing: '⚙️ در حال ساخت توسط موتور استودیو...',
+        completed: '✅ آماده شد!',
+        failed: '❌ خطا در ساخت (لاگ را ببین)',
+      };
+      const mp4Link = order.outputUrl
+        ? `<a href="${STUDIO_API_BASE}${order.outputUrl}" target="_blank" class="btn btn-primary" style="text-align:center;text-decoration:none;display:block;margin-top:6px;">🎬 مشاهده و دانلود ویدیوی آماده (MP4)</a>`
+        : '';
+      toast.innerHTML = `
+        <div class="live-order-card">
+          <div class="live-order-head">
+            <span>سفارش ${order.id} — ${order.styleTitle || order.styleId}</span>
+            <span>${statusMap[order.status] || order.status}</span>
+          </div>
+          ${order.logTail ? `<pre class="live-log-pre">${order.logTail.replace(/</g, '&lt;')}</pre>` : '<div style="font-size:12px;color:#a7f3d0;">سفارش با موفقیت وارد صف شد و موتور استودیو به‌صورت خودکار شروع به ساخت کرد.</div>'}
+          ${mp4Link}
+        </div>
+      `;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-prompt-btn';
+      copyBtn.textContent = '📋 کپی پرامپت (اختیاری)';
+      copyBtn.onclick = async () => {
+        try { await navigator.clipboard.writeText(promptText); copyBtn.textContent = '✅ کپی شد'; } catch {}
+      };
+      toast.appendChild(copyBtn);
+      toast.classList.add('visible');
+    }
+
+    async function submitOrder() {
+      const styleObj = getStyleObj(state.styleId);
+      const mergedSkills = getMergedSkills();
       const payload = {
         kind: 'reel_order_v1',
+        mode: state.mode,
         styleId: state.styleId,
+        secondaryStyleId: state.secondaryStyleId || '',
+        fusionLayers: state.fusionLayers || [],
+        skills: mergedSkills,
         narrationMode: state.narrationMode,
         tone: state.tone,
         topicText: state.topicText,
+        rawVideoPath: state.rawVideoPath,
         cta: state.cta,
         instagram: state.instagram,
       };
-      const serialized = JSON.stringify(payload);
-      if (tg && typeof tg.sendData === 'function') {
-        tg.sendData(serialized);
+      const isTelegramEnv = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+      if (isTelegramEnv && typeof tg.sendData === 'function') {
+        tg.sendData(JSON.stringify(payload));
         tg.close();
-      } else {
-        const toast = document.getElementById('previewToast');
-        toast.textContent = `Local preview payload:\n${JSON.stringify(payload, null, 2)}`;
-        toast.classList.add('visible');
+        return;
       }
+
+      const toast = document.getElementById('previewToast');
+      const promptText = buildLocalStudioPrompt(payload, styleObj);
+
+      try {
+        const res = await fetch(`${STUDIO_API_BASE}/api/studio/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.order) {
+          studioServerOnline = true;
+          renderLiveOrderBox(toast, data.order, promptText);
+          await loadStudioOrders();
+          switchMainTab('downloads');
+          if (activePollTimer) clearInterval(activePollTimer);
+          activePollTimer = setInterval(async () => {
+            try {
+              const r = await fetch(`${STUDIO_API_BASE}/api/studio/orders/${encodeURIComponent(data.order.id)}`);
+              const d = await r.json();
+              if (d && d.ok && d.order) {
+                renderLiveOrderBox(toast, d.order, promptText);
+                if (d.order.status === 'completed' || d.order.status === 'failed') {
+                  clearInterval(activePollTimer);
+                  activePollTimer = null;
+                }
+              }
+            } catch {}
+          }, 4000);
+          return;
+        }
+      } catch {}
+
+      toast.innerHTML = '';
+      const hint = document.createElement('div');
+      hint.style.cssText = 'font-size:12px;color:#fcd34d;margin-bottom:8px;';
+      hint.textContent = 'موتور خودکار لوکال روشن نیست (برای اجرای خودکار فایل start-studio.bat را باز کن). فعلاً پرامپت آماده اجراست:';
+      const promptBox = document.createElement('div');
+      promptBox.className = 'prompt-box';
+      promptBox.dir = 'rtl';
+      promptBox.style.textAlign = 'right';
+      promptBox.textContent = promptText;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-prompt-btn';
+      copyBtn.textContent = '📋 کپی پرامپت آماده اجرا';
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(promptText);
+          copyBtn.textContent = '✅ کپی شد';
+        } catch {
+          copyBtn.textContent = 'متن بالا را دستی کپی کن';
+        }
+      };
+      toast.appendChild(hint);
+      toast.appendChild(promptBox);
+      toast.appendChild(copyBtn);
+      toast.classList.add('visible');
     }
   </script>
 </body>
