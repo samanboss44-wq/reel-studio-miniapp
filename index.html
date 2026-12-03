@@ -1687,7 +1687,6 @@
     </div>
   </div>
 
-  <script src="encyclopedia-data.js"></script>
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     const isTelegramEnv = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
@@ -1724,7 +1723,7 @@
 
       // 2. Motion & Viral Hooks
       { id:'kinetic', mode:'motion', cat:'viral_hooks', preview:'previews/kinetic.webp', previewVideo:'previews/kinetic.mp4', title:'تایپوگرافی سینتیک پرانرژی', tag:'Bang Motion', desc:'هوک قوی در ۲ ثانیه اول، پارالاکس سوژه پشت متن و کات‌های منطبق با ضرب‌آهنگ.', skills:['bang-motion','motionmaxxing','gsap','persian-editorial-typography','beat-sound-effects'], ref:'DfzxUjKNvY2' },
-      { id:'auto', mode:'motion', cat:'brand_luxury', preview:'previews/auto.webp', title:'پیشنهاد کارگردان', tag:'انتخاب هوشمند', desc:'بهترین ترکیب بصری، ریتم و اسکیل‌ها دقیقاً متناسب با موضوع و مخاطب پیج شما.', skills:['reel-lab','hyperframes','bang-motion','motionmaxxing','beat-sound-effects'], ref:'' },
+      { id:'auto', mode:'motion', cat:'brand_luxury', preview:'previews/auto.webp', title:'پیشنهاد کارگردان', tag:'انتخاب هوشمند', desc:'بهترین ترکیب بصری، ریتم و تکنیک‌های تدوین دقیقاً متناسب با موضوع و مخاطب پیج شما.', skills:['reel-lab','hyperframes','bang-motion','motionmaxxing','beat-sound-effects'], ref:'' },
       { id:'minimal', mode:'motion', cat:'brand_luxury', preview:'previews/minimal.webp', title:'مینیمال و لوکس', tag:'برندمحور', desc:'کارت‌های شیشه‌ای ظریف، فضای نفس‌کش بالا و زیبایی‌شناسی پرمیوم برای مربی‌ها.', skills:['hyperframes','motion-principles','minimalistic-graphics','beat-sound-effects'], ref:'Dd4G6hHoCgQ' },
       { id:'swiss_grid', mode:'motion', cat:'brand_luxury', preview:'previews/swiss_grid.webp', title:'گرید سوئیسی ادیتوریال', tag:'Swiss Grid', desc:'ساختار شبکه‌ای تمیز، کنتراست کرم و مشکی و تیترهای غول‌پیکر شماره‌دار.', skills:['ghost-editor','bang-motion','persian-editorial-typography','beat-sound-effects'], ref:'swiss-grid' },
 
@@ -1997,46 +1996,56 @@
     renderStyleCards();
 
     (function initEncyclopedia() {
-      const enc = window.STUDIO_ENCYCLOPEDIA;
-      const badge = document.getElementById('encStatsBadge');
-      const chipsEl = document.getElementById('encChips');
-      const searchEl = document.getElementById('encSearchInput');
-      if (!enc || !badge || !chipsEl || !searchEl) return;
+      if (isPublicClient) return;
+      function mountEnc() {
+        const enc = window.STUDIO_ENCYCLOPEDIA;
+        const badge = document.getElementById('encStatsBadge');
+        const chipsEl = document.getElementById('encChips');
+        const searchEl = document.getElementById('encSearchInput');
+        if (!enc || !badge || !chipsEl || !searchEl) return;
 
-      let encMode = 'all';
-      badge.textContent = `${enc.stats.installedVideoSkills} اسکیل فعال • ${enc.stats.externalIndexedSkills} مخزن گیت‌هاب`;
+        let encMode = 'all';
+        badge.textContent = `${enc.stats.installedVideoSkills} اسکیل فعال • ${enc.stats.externalIndexedSkills} مخزن گیت‌هاب`;
 
-      function renderChips() {
-        const q = (searchEl.value || '').trim().toLowerCase();
-        const list = (enc.installedSkills || []).filter((sk) => {
-          if (encMode !== 'all' && !(sk.modes || []).includes(encMode)) return false;
-          if (q && !sk.id.toLowerCase().includes(q) && !sk.description.toLowerCase().includes(q)) return false;
-          return true;
+        function renderChips() {
+          const q = (searchEl.value || '').trim().toLowerCase();
+          const list = (enc.installedSkills || []).filter((sk) => {
+            if (encMode !== 'all' && !(sk.modes || []).includes(encMode)) return false;
+            if (q && !sk.id.toLowerCase().includes(q) && !sk.description.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          chipsEl.innerHTML = list.slice(0, 80).map((sk) => {
+            const active = state.skillFilter === sk.id ? 'active' : '';
+            return `<button type="button" class="enc-chip ${active}" data-enc-skill="${sk.id}" title="${sk.description.replace(/"/g, '&quot;')}">${sk.id}</button>`;
+          }).join('') || '<span style="font-size:12px;color:var(--muted);">موردی پیدا نشد</span>';
+        }
+
+        searchEl.addEventListener('input', renderChips);
+        document.getElementById('encyclopediaBox').addEventListener('click', (e) => {
+          const modeBtn = e.target.closest('[data-enc-mode]');
+          if (modeBtn) {
+            encMode = modeBtn.dataset.encMode;
+            document.querySelectorAll('[data-enc-mode]').forEach((b) => b.classList.toggle('active', b === modeBtn));
+            renderChips();
+            return;
+          }
+          const chip = e.target.closest('[data-enc-skill]');
+          if (chip) {
+            const id = chip.dataset.encSkill;
+            state.skillFilter = state.skillFilter === id ? '' : id;
+            renderChips();
+            renderStyleCards();
+          }
         });
-        chipsEl.innerHTML = list.slice(0, 80).map((sk) => {
-          const active = state.skillFilter === sk.id ? 'active' : '';
-          return `<button type="button" class="enc-chip ${active}" data-enc-skill="${sk.id}" title="${sk.description.replace(/"/g, '&quot;')}">${sk.id}</button>`;
-        }).join('') || '<span style="font-size:12px;color:var(--muted);">موردی پیدا نشد</span>';
+        renderChips();
       }
-
-      searchEl.addEventListener('input', renderChips);
-      document.getElementById('encyclopediaBox').addEventListener('click', (e) => {
-        const modeBtn = e.target.closest('[data-enc-mode]');
-        if (modeBtn) {
-          encMode = modeBtn.dataset.encMode;
-          document.querySelectorAll('[data-enc-mode]').forEach((b) => b.classList.toggle('active', b === modeBtn));
-          renderChips();
-          return;
-        }
-        const chip = e.target.closest('[data-enc-skill]');
-        if (chip) {
-          const id = chip.dataset.encSkill;
-          state.skillFilter = state.skillFilter === id ? '' : id;
-          renderChips();
-          renderStyleCards();
-        }
-      });
-      renderChips();
+      if (window.STUDIO_ENCYCLOPEDIA) mountEnc();
+      else {
+        const sc = document.createElement('script');
+        sc.src = 'encyclopedia-data.js';
+        sc.onload = mountEnc;
+        document.body.appendChild(sc);
+      }
     })();
 
     function bindSingleSelect(containerId, stateKey) {
