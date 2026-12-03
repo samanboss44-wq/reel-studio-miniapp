@@ -1690,11 +1690,27 @@
   <script src="encyclopedia-data.js"></script>
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const isTelegramEnv = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+    const isPublicClient = isTelegramEnv || /github\.io/i.test(location.hostname);
     if (tg) {
       tg.ready();
       tg.expand();
       if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#07080B');
       if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#07080B');
+    }
+    if (isPublicClient) {
+      const mt = document.getElementById('mainTabs');
+      const ob = document.getElementById('ordersBar');
+      const eb = document.getElementById('encyclopediaBox');
+      if (mt) mt.style.display = 'none';
+      if (ob) ob.style.display = 'none';
+      if (eb) eb.style.display = 'none';
+      const pt = document.querySelector('#step1 .panel-title');
+      const pd = document.querySelector('#step1 .panel-desc');
+      const ft = document.querySelector('.fusion-title');
+      if (pt) pt.textContent = 'گالری ۲۶ سبک اختصاصی استودیو';
+      if (pd) pd.textContent = 'سبک دلخواهت را با پیش‌نمایش واقعی ببین و انتخاب کن تا دقیقاً با همان استاندارد تولید شود.';
+      if (ft) ft.textContent = '🧬 ترکیب هوشمند سبک‌ها (اختیاری)';
     }
 
     const STYLE_CATALOG = [
@@ -1765,6 +1781,15 @@
       return [...new Set([...(primary.skills || []), ...(secondary ? secondary.skills || [] : []), ...(state.fusionLayers || [])])];
     }
 
+    const LAYER_LABELS = {
+      'caption-animation': 'زیرنویس کلمه‌به‌کلمه',
+      'lower-thirds': 'نوار معرفی پایین تصویر',
+      'beat-sound-effects': 'افکت صدای ضربه‌ای',
+      threejs: 'لایه‌های ۳D',
+      'persian-editorial-typography': 'تایپوگرافی ادیتوریال',
+      motionmaxxing: 'موشن پرو',
+    };
+
     function renderFusionMixer() {
       const sumEl = document.getElementById('fusionSummary');
       const countEl = document.getElementById('fusionSkillCount');
@@ -1772,7 +1797,9 @@
       const primary = getStyleObj(state.styleId);
       const secondary = state.secondaryStyleId && state.secondaryStyleId !== state.styleId ? getStyleObj(state.secondaryStyleId) : null;
       const merged = getMergedSkills();
-      countEl.textContent = `${merged.length} اسکیل ترکیبی فعال`;
+      countEl.textContent = isPublicClient
+        ? (secondary || state.fusionLayers.length ? 'ترکیب اختصاصی فعال' : 'آماده تولید')
+        : `${merged.length} اسکیل ترکیبی فعال`;
       sumEl.innerHTML = `
         <span><strong>اصلی:</strong> ${primary.title}${secondary ? ` &nbsp;+&nbsp; <strong>تلفیق:</strong> ${secondary.title}` : ' &nbsp;|&nbsp; <span style="color:var(--muted)">برای ترکیب دو سبک، روی «+ تلفیق» هر کارت بزن</span>'}</span>
         ${secondary ? '<button type="button" class="fusion-clear" id="clearFusionBtn">حذف تلفیق ×</button>' : ''}
@@ -1838,9 +1865,15 @@
         imgEl.src = s.preview;
       }
       document.getElementById('previewModalTitle').textContent = s.title;
-      const pills = s.skills.map((sk) => `<span class="skill-pill">${sk}</span>`).join('');
-      const refBadge = s.ref ? `<span class="ref-pill" dir="ltr">Ref: ${s.ref}</span>` : '';
-      document.getElementById('previewModalSkills').innerHTML = refBadge + pills;
+      if (isPublicClient) {
+        document.getElementById('previewModalSkills').innerHTML = '';
+        document.getElementById('previewModalSkills').style.display = 'none';
+      } else {
+        const pills = s.skills.map((sk) => `<span class="skill-pill">${sk}</span>`).join('');
+        const refBadge = s.ref ? `<span class="ref-pill" dir="ltr">Ref: ${s.ref}</span>` : '';
+        document.getElementById('previewModalSkills').style.display = 'flex';
+        document.getElementById('previewModalSkills').innerHTML = refBadge + pills;
+      }
       document.getElementById('previewModalSelectBtn').onclick = () => {
         state.styleId = s.id;
         renderStyleCards();
@@ -1876,8 +1909,9 @@
       container.innerHTML = items
         .map((s) => {
           const selectedCls = s.id === state.styleId ? 'selected' : '';
-          const pills = s.skills.map((sk) => `<span class="skill-pill">${sk}</span>`).join('');
-          const refBadge = s.ref ? `<span class="ref-pill" dir="ltr">Ref: ${s.ref}</span>` : '';
+          const pillsHtml = isPublicClient
+            ? ''
+            : `<div class="skill-pills">${s.ref ? `<span class="ref-pill" dir="ltr">Ref: ${s.ref}</span>` : ''}${s.skills.map((sk) => `<span class="skill-pill">${sk}</span>`).join('')}</div>`;
           const previewBtn = s.preview
             ? `<button type="button" class="preview-btn" data-preview="${s.id}" onclick="event.stopPropagation(); openPreviewModal('${s.id}')">${s.previewVideo ? '▶ پیش‌نمایش ویدیویی' : '👁 پیش‌نمایش'}</button>`
             : '';
@@ -1894,7 +1928,7 @@
                   <span class="tag">${s.tag}</span>
                 </div>
                 <span class="card-sub">${s.desc}</span>
-                <div class="skill-pills">${refBadge}${pills}</div>
+                ${pillsHtml}
                 <div class="card-actions-row">${previewBtn}${fuseBtn}</div>
               </div>
               <div class="check-circle"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="#090A0D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -2066,13 +2100,14 @@
       const styleObj = getStyleObj(state.styleId);
       const secondaryObj = state.secondaryStyleId && state.secondaryStyleId !== state.styleId ? getStyleObj(state.secondaryStyleId) : null;
       const mergedSkills = getMergedSkills();
+      const layerNames = state.fusionLayers.map((l) => (isPublicClient ? (LAYER_LABELS[l] || l) : l));
       const rows = [
         ['نوع پروژه', LABELS.modes[state.mode] || state.mode],
         ['سبک اصلی', styleObj.title],
         ...(secondaryObj ? [['+ سبک تلفیقی', secondaryObj.title]] : []),
-        ...(state.fusionLayers.length ? [['لایه‌های تقویتی', state.fusionLayers.join(' + ')]] : []),
-        ['اسکیل‌های فعال', `${mergedSkills.length} اسکیل: ${mergedSkills.join(' + ')}`],
-        ...(styleObj.ref ? [['الگوی رفرنس', styleObj.ref]] : []),
+        ...(layerNames.length ? [['لایه‌های تقویتی', layerNames.join(' + ')]] : []),
+        ...(!isPublicClient ? [['اسکیل‌های فعال', `${mergedSkills.length} اسکیل: ${mergedSkills.join(' + ')}`]] : []),
+        ...(!isPublicClient && styleObj.ref ? [['الگوی رفرنس', styleObj.ref]] : []),
         ['صداگذاری', LABELS.narration[state.narrationMode] || state.narrationMode],
         ['لحن روایت', LABELS.tones[state.tone] || state.tone],
         ['موضوع', state.topicText],
@@ -2209,16 +2244,8 @@
       } catch {}
     }
 
-    const isTelegramEnv = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
-
     (async function checkStudioHealth() {
-      if (isTelegramEnv) {
-        const mt = document.getElementById('mainTabs');
-        const ob = document.getElementById('ordersBar');
-        if (mt) mt.style.display = 'none';
-        if (ob) ob.style.display = 'none';
-        return;
-      }
+      if (isPublicClient) return;
       try {
         const res = await fetch(`${STUDIO_API_BASE}/api/studio/health`, { signal: AbortSignal.timeout(1800) });
         if (!res.ok) return;
@@ -2280,9 +2307,22 @@
         cta: state.cta,
         instagram: state.instagram,
       };
-      const isTelegramEnv = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
-      if (isTelegramEnv && typeof tg.sendData === 'function') {
-        tg.sendData(JSON.stringify(payload));
+      const isTg = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+      if (isTg && typeof tg.sendData === 'function') {
+        const tgPayload = {
+          kind: 'reel_order_v1',
+          mode: state.mode,
+          styleId: state.styleId,
+          secondaryStyleId: state.secondaryStyleId || '',
+          fusionLayers: state.fusionLayers || [],
+          narrationMode: state.narrationMode,
+          tone: state.tone,
+          topicText: state.topicText,
+          rawVideoPath: state.rawVideoPath,
+          cta: state.cta,
+          instagram: state.instagram,
+        };
+        tg.sendData(JSON.stringify(tgPayload));
         tg.close();
         return;
       }
