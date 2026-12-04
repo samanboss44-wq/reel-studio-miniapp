@@ -340,6 +340,12 @@
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(214, 178, 94, 0.25);
     }
 
+    .style-card.fused {
+      border-color: rgba(16, 185, 129, 0.65);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(20, 23, 32, 0.92));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(16, 185, 129, 0.24);
+    }
+
     /* 9:16 Mini Visual Thumbnail */
     .mini-reel {
       width: 44px;
@@ -494,6 +500,12 @@
       box-shadow: 0 0 12px rgba(214, 178, 94, 0.45);
     }
 
+    .style-card.fused .check-circle {
+      background: #10b981;
+      border-color: #6ee7b7;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+
     .check-circle svg {
       width: 12px;
       height: 12px;
@@ -503,6 +515,7 @@
     }
 
     .style-card.selected .check-circle svg,
+    .style-card.fused .check-circle svg,
     .audio-card.selected .check-circle svg {
       opacity: 1;
       transform: scale(1);
@@ -1967,11 +1980,12 @@
             ? `<button type="button" class="preview-btn" data-preview="${s.id}" onclick="event.stopPropagation(); openPreviewModal('${s.id}')">${s.previewVideo ? '▶ پیش‌نمایش ویدیویی' : '👁 پیش‌نمایش'}</button>`
             : '';
           const isFused = state.secondaryStyleId === s.id;
+          const fusedCls = isFused ? 'fused' : '';
           const fuseBtn = s.id !== state.styleId
             ? `<button type="button" class="fuse-btn ${isFused ? 'active' : ''}" data-fuse="${s.id}" onclick="event.stopPropagation(); toggleFusionStyle('${s.id}')">${isFused ? '✓ تلفیق شد' : '+ تلفیق'}</button>`
             : '';
           return `
-            <div class="style-card ${selectedCls}" data-value="${s.id}">
+            <div class="style-card ${selectedCls} ${fusedCls}" data-value="${s.id}">
               ${miniThumbHtml(s)}
               <div class="card-body">
                 <div class="card-top">
@@ -2008,13 +2022,18 @@
     });
 
     document.getElementById('styleCards').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
       const card = e.target.closest('[data-value]');
       if (!card) return;
       const picked = getStyleObj(card.dataset.value);
+      state.styleId = picked.id;
       state.mode = picked.mode;
       if (state.secondaryStyleId === picked.id) state.secondaryStyleId = '';
       document.getElementById('rawVideoField').style.display = state.mode === 'raw_edit' ? 'flex' : 'none';
       renderStyleCards();
+      if (tg && tg.HapticFeedback) {
+        try { tg.HapticFeedback.selectionChanged(); } catch {}
+      }
     });
 
     document.getElementById('fusionMixer').addEventListener('click', (e) => {
@@ -2114,7 +2133,6 @@
       });
     }
 
-    bindSingleSelect('styleCards', 'styleId');
     bindSingleSelect('narrationCards', 'narrationMode');
     bindSingleSelect('toneChips', 'tone');
     bindSingleSelect('ctaChips', 'cta');
